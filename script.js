@@ -298,6 +298,10 @@ const printers = {
 
 const links = document.querySelectorAll('#printers a');
 const start = document.querySelector('#start');
+const aboutLink = document.querySelector('#aboutLink');
+const intro = document.querySelector('#intro');
+let previousPage = '#menu';
+let previousScroll = 0;
 const menu = document.querySelector('#printers');
 const projects = document.querySelector('#projects');
 const list = document.querySelector('#list');
@@ -524,6 +528,23 @@ function showPage(){
     const id = Object.hasOwn(printers, key) ? key : '';
     cancelAnimationFrame(frame);
     drag = null;
+    const about = key === 'about';
+    const returning = !intro.hidden && location.hash === previousPage;
+    intro.hidden = !about;
+    document.querySelector('#title').hidden = about;
+
+    if(about){
+        previousScroll = detail.scrollTop;
+        aboutLink.setAttribute('aria-current', 'page');
+        detail.hidden = false;
+        document.querySelector('#printer').hidden = true;
+        document.querySelector('#project').hidden = true;
+        detail.scrollTop = 0;
+        return;
+    }
+
+    previousPage = location.hash || '#menu';
+    aboutLink.removeAttribute('aria-current');
     menu.hidden = key === 'closed';
     projects.hidden = !id;
     detail.hidden = !id || page === 'list';
@@ -563,6 +584,9 @@ function showPage(){
 
     if(detail.hidden) return;
     detail.scrollTop = 0;
+    if(returning){
+        requestAnimationFrame(() => detail.scrollTop = previousScroll);
+    }
 
     document.querySelector('#printer').hidden = Boolean(work);
     document.querySelector('#project').hidden = !work;
@@ -618,6 +642,12 @@ projects.querySelector('.close').onclick = () => {
 };
 
 detail.querySelector('.close').onclick = () => {
+    if(!intro.hidden){
+        location.hash = previousPage;
+        aboutLink.focus({ preventScroll: true });
+        return;
+    }
+
     const link = menu.querySelector('[aria-current]');
     location.hash = link.hash + '/list';
     link.focus();

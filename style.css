@@ -49,6 +49,29 @@ a:hover, a[aria-current], .strip img.scan{
     padding: 8px;
 }
 
+#header{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#aboutLink{
+    width: fit-content;
+    margin-top: auto;
+}
+
+#aboutLink:hover, #aboutLink[aria-current]{
+    text-decoration: underline;
+}
+
+#intro{
+    display: block;
+    width: 100%;
+    height: auto;
+    flex: none;
+    margin-top: 24px;
+}
+
 nav, #detail{
     position: relative;
 }
