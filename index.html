@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한해동안 이 친구들의 도움을 많이 받았습니다</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data/js/three.js" defer></script>
+    <script src="model.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="wrap">
+        <header id="header">
+            <h1>
+                <a id="start" href="#menu" aria-controls="printers">2026년, 한해동안 이 친구들의 도움을 많이 받았습니다</a>
+            </h1>
+        </header>
+
+        <nav id="printers" aria-label="프린터">
+            <button class="close" aria-label="프린터 목록 닫기">×</button>
+            <a href="#b7640dw">Brother B7640DW</a>
+            <a href="#c3822">Canon C3822</a>
+            <a href="#m706n">HP M706n</a>
+            <a href="#l14150">EPSON L14150</a>
+            <a href="#l8180">EPSON L8180</a>
+        </nav>
+
+        <nav id="projects" aria-label="프로젝트" hidden>
+            <button class="close" aria-label="프로젝트 목록 닫기">×</button>
+            <div id="list"></div>
+        </nav>
+
+        <main id="detail" tabindex="0" hidden>
+            <button class="close" aria-label="상세 화면 닫기">×</button>
+            <h2 id="title" aria-live="polite"></h2>
+
+            <section id="printer">
+                <div id="model" aria-label="프린터 입체 모형" title="드래그로 회전, Option(Alt) + 휠 또는 핀치로 확대, 더블클릭으로 초기화"></div>
+                <div id="spec"></div>
+
+                <h3 id="galleryTitle">이 프린터기로 작업한 것들</h3>
+                <div id="gallery">
+                    <div id="track"></div>
+                </div>
+            </section>
+
+            <section id="project" hidden>
+                <a id="back"></a>
+                <div id="photos"></div>
+                <p>실물 사진을 대신한 샘플 이미지입니다.</p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

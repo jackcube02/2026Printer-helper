@@ -1,0 +1,270 @@
+@font-face{
+    font-family: 'jungGothic.ttf';
+    src: url('data/font/jungGothic.ttf') format('truetype');
+    font-display: swap;
+}
+
+body, html{
+    font-family: 'jungGothic.ttf', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    word-break: keep-all;
+    color: #000;
+    background: white;
+    margin: 0;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+[hidden]{
+    display: none !important;
+}
+
+h1, h2, p{
+    font: inherit;
+    margin: 0;
+}
+
+a{
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 1px;
+}
+
+a:hover, a[aria-current], .strip img.scan{
+    object-fit: contain;
+}
+
+#back{
+    text-decoration-line: underline;
+}
+
+#wrap{
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3rem;
+    padding: 8px;
+}
+
+nav, #detail{
+    position: relative;
+}
+
+.close{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 16px/24px Arial, sans-serif;
+    cursor: pointer;
+}
+
+nav, #title{
+    padding-right: 25px;
+}
+
+nav a{
+    display: block;
+    width: fit-content;
+    margin-bottom: 0.2rem;
+}
+
+#detail{
+    grid-column: 4 / 6;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 16px);
+}
+
+#printer{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+#model{
+    flex: 1;
+    min-height: 16rem;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+#model canvas{
+    position: absolute;
+    inset: 0;
+    cursor: grab;
+}
+
+#model canvas:active{
+    cursor: grabbing;
+}
+
+#project p{
+    color: #000;
+}
+
+#spec{
+    white-space: pre-line;
+    margin: 1rem 0;
+}
+
+#spec h3{
+    font: inherit;
+
+    padding-top: 0.45rem;
+    border-top: 1px solid #000;
+}
+
+#spec h3:first-child{
+    margin-top: 0;
+}
+
+#galleryTitle{
+    font: inherit;
+    margin-top: 1.5rem;
+}
+
+#spec dl{
+    display: grid;
+    grid-template-columns: 8em minmax(0, 1fr);
+    gap: 0.15em 0.8em;
+    margin: 0;
+}
+
+#spec dt{
+    color: #000;
+}
+
+#spec dd{
+    margin: 0;
+    text-wrap: pretty;
+}
+
+#model:has(+ #spec dl){
+    min-height: clamp(16rem, 26vw, 48vh);
+}
+
+#gallery{
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+#gallery:active{
+    cursor: grabbing;
+}
+
+#gallery a{
+    cursor: inherit;
+}
+
+#track, .strip{
+    display: flex;
+    width: max-content;
+}
+
+#track{
+    will-change: transform;
+}
+
+.strip a{
+    margin-right: 0.6rem;
+    display: block;
+}
+
+.strip img{
+    display: block;
+    width: clamp(110px, 12vw, 26vh);
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.strip img.scan{
+    object-fit: contain;
+}
+
+#back{
+    display: inline-block;
+    margin: 0.2rem 0 2rem;
+}
+
+#photos{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.5rem;
+}
+
+#photos img, #photos video{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#photos video{
+    grid-column: 1 / -1;
+}
+
+html, body, #detail{
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar, body::-webkit-scrollbar, #detail::-webkit-scrollbar{
+    display: none;
+}
+
+@media (min-width: 801px){
+    html, body{
+        overflow: hidden;
+    }
+
+    #wrap{
+        height: 100vh;
+        height: 100dvh;
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    #detail{
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+    }
+
+    #detail > h2, #printer, #project{
+        flex: none;
+    }
+}
+
+@media (max-width: 800px){
+    #wrap{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 1rem;
+    }
+
+    #header, #detail{
+        grid-column: 1 / 3;
+    }
+
+    #detail{
+        min-height: auto;
+    }
+
+    #model, #model:has(+ #spec dl){
+        min-height: 70vw;
+    }
+
+    .strip img{
+        width: 34vw;
+    }
+}
